@@ -101,7 +101,7 @@ struct WallpaperView: View {
             if let drop = s.pressureDrop, drop >= 2 {
                 line("cloud.bolt.rain", String(format: "Pressure −%.0f hPa/3h: weather turning", drop))
             }
-            line("map", "\(citiesThisYear) cities this year")
+            line("map", "\(citiesThisYear) \(citiesThisYear == 1 ? "city" : "cities") this year")
         case .lowBattery:
             big("\(s.battery)% · save it")
             if let h = homing { line("bed.double", h) }
@@ -223,7 +223,9 @@ struct WallpaperView: View {
             Image(systemName: icon)
                 .foregroundStyle(Theme.red)
                 .frame(width: 22)
-            Text(text).lineLimit(3)
+            Text(text)
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .font(.system(size: 17, weight: .semibold))
     }
